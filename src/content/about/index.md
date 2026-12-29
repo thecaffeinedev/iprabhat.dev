@@ -22,9 +22,9 @@ When I'm not hacking away on a project, I enjoy watching tv series, anime, writi
 
 Feel free to get in touch if you want a chat. Pop me an [email](mailto:iprabhatdev@gmail.com) or come say hello on social media.
 
-- [Twitter](https://x.com/thecaffeinedev "@caffeinedev")
-- [LinkedIn](https://www.linkedin.com/in/prabhat-kumar-sahu-b9a53674/ "@prabhat")
-- [GitHub](https://github.com/thecaffeinedev "@thecaffeinedev")
+- [**Twitter** @thecaffeinedev](https://x.com/thecaffeinedev)
+- [**LinkedIn** @prabhat](https://www.linkedin.com/in/prabhat-kumar-sahu-b9a53674/)
+- [**GitHub** @thecaffeinedev](https://github.com/thecaffeinedev)
 
 ## In case you're wondering, this site
 
