@@ -11,7 +11,7 @@ const { prevPost, nextPost } = Astro.props;
     prevPost?.id && (
       <a
         href={`/blog/${prevPost.id}`}
-        class="hover:text-accent rounded-md py-2"
+        class="py-2 underline-offset-4 hover:underline"
       >
         <>
           <span class="text-muted block text-xs">← Newer post</span>
@@ -26,7 +26,7 @@ const { prevPost, nextPost } = Astro.props;
     nextPost?.id && (
       <a
         href={`/blog/${nextPost.id}`}
-        class="hover:text-accent rounded-md py-2 sm:col-start-2"
+        class="py-2 underline-offset-4 hover:underline sm:col-start-2 sm:text-right"
       >
         <>
           <span class="text-muted block text-xs">Older post →</span>

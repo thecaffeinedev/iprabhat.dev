@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import PageHeading from "@components/PageHeading.astro";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
 import ArrowCard from "@components/ArrowCard.astro";
@@ -14,11 +15,10 @@ const projects = (await getCollection("projects"))
   description="Selected projects and engineering experiments by Prabhat Kumar Sahu."
 >
   <Container>
-    <h1 class="page-title mt-4">Work</h1>
-    <p class="text-body mt-5 text-[17px] leading-relaxed">
+    <PageHeading title="Work">
       Small apps and engineering experiments, with notes on how I built them and
       what I learned along the way.
-    </p>
+    </PageHeading>
     <section aria-labelledby="selected-work" class="mt-10">
       <h2 id="selected-work" class="section-label border-border border-b pb-3">
         Selected work

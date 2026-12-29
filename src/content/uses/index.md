@@ -3,11 +3,11 @@ title: Uses
 description: Tools, apps, and gear I use
 ---
 
-<figure class="uses-hero not-prose mb-10">
+<figure class="uses-hero not-prose mb-5">
   <img
     src="https://pub-796f2d4544de4744bac07860963f1376.r2.dev/blog-posts/Uses-Setup-5-Nov.jpeg"
     alt="My desk setup"
-    class="block h-auto w-full rounded-[18px]"
+    class="block h-auto w-full rounded-lg"
   />
 </figure>
 

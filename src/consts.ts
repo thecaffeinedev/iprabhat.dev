@@ -4,7 +4,7 @@ export const SITE: Site = {
   TITLE: "Prabhat",
   DESCRIPTION: "Software Engineer working on ML infrastructure, passionate about distributed systems, databases, and backend development.",
   EMAIL: "iprabhatdev@gmail.com",
-  NUM_POSTS_ON_HOMEPAGE: 3,
+  NUM_POSTS_ON_HOMEPAGE: 5,
   NUM_PROJECTS_ON_HOMEPAGE: 3,
   // One provider at a time: { PROVIDER: "google", MEASUREMENT_ID: "G-..." }
   // or { PROVIDER: "umami", WEBSITE_ID: "...", SRC: "https://.../script.js" }
@@ -32,7 +32,7 @@ export const PROJECTS: Metadata = {
 
 export const ABOUT: Metadata = {
   TITLE: "About",
-  DESCRIPTION: "Learn more about Prabhat Kumar Sahu - Software Engineer working on ML infrastructure at DeepEdge.",
+  DESCRIPTION: "Learn more about Prabhat Kumar Sahu - Software Engineer working on ML infrastructure and distributed systems.",
 };
 
 export const USES: Metadata = {

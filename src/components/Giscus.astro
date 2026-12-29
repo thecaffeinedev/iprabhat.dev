@@ -11,20 +11,43 @@
   <div class="giscus px-4 py-3"></div>
 </details>
 
-<script
-  is:inline
-  data-astro-rerun
-  src="https://giscus.app/client.js"
-  data-repo="thecaffeinedev/iprabhat.dev"
-  data-repo-id="R_kgDOQk4YEg"
-  data-category="General"
-  data-category-id="DIC_kwDOQk4YEs4CzkVr"
-  data-mapping="pathname"
-  data-strict="0"
-  data-reactions-enabled="1"
-  data-emit-metadata="0"
-  data-input-position="bottom"
-  data-theme="preferred_color_scheme"
-  data-lang="en"
-  crossorigin="anonymous"
-  async></script>
+<template id="comments-loader">
+  <script
+    is:inline
+    src="https://giscus.app/client.js"
+    data-repo="thecaffeinedev/iprabhat.dev"
+    data-repo-id="R_kgDOQk4YEg"
+    data-category="General"
+    data-category-id="DIC_kwDOQk4YEs4CzkVr"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-lang="en"
+    crossorigin="anonymous"
+    async></script>
+</template>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const template =
+      document.querySelector<HTMLTemplateElement>("#comments-loader");
+    const container = document.querySelector(".giscus");
+    if (!template || !container) return;
+    container.closest("details")?.addEventListener(
+      "toggle",
+      () => {
+        const script = document
+          .importNode(template.content, true)
+          .querySelector("script")!;
+        script.dataset.theme = document.documentElement.classList.contains(
+          "dark",
+        )
+          ? "dark"
+          : "light";
+        container.append(script);
+      },
+      { once: true },
+    );
+  });
+</script>

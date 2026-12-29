@@ -6,7 +6,9 @@ const pathname = Astro.url.pathname;
 const isActive = (href: string) =>
   href === "/"
     ? pathname === "/"
-    : pathname === href || pathname.startsWith(`${href}/`);
+    : pathname === href ||
+      pathname.startsWith(`${href}/`) ||
+      (href === "/blog" && pathname.startsWith("/tags"));
 ---
 
 <header data-pagefind-ignore>
@@ -21,12 +23,12 @@ const isActive = (href: string) =>
       </Link>
       <nav
         aria-label="Main navigation"
-        class="text-muted flex items-center gap-3 text-[15px] font-medium sm:gap-6"
+        class="flex items-center gap-3 font-sans text-base font-medium text-[#222222] sm:gap-6 dark:text-[#e8e8e8]"
       >
         <Link
           href="/blog"
           underline={false}
-          class="hover:text-accent py-1.5 transition-colors"
+          class="py-1.5 underline-offset-[6px] hover:text-black hover:underline dark:hover:text-white"
           aria-current={isActive("/blog") ? "page" : undefined}
         >
           blog
@@ -34,7 +36,7 @@ const isActive = (href: string) =>
         <Link
           href="/uses"
           underline={false}
-          class="hover:text-accent py-1.5 transition-colors"
+          class="py-1.5 underline-offset-[6px] hover:text-black hover:underline dark:hover:text-white"
           aria-current={isActive("/uses") ? "page" : undefined}
         >
           uses
@@ -42,7 +44,7 @@ const isActive = (href: string) =>
         <Link
           href="/about"
           underline={false}
-          class="hover:text-accent py-1.5 transition-colors"
+          class="py-1.5 underline-offset-[6px] hover:text-black hover:underline dark:hover:text-white"
           aria-current={isActive("/about") ? "page" : undefined}
         >
           about
@@ -51,20 +53,20 @@ const isActive = (href: string) =>
         <button
           id="theme-toggle"
           aria-label="Toggle theme"
-          class="group border-border bg-surface text-ink hover:border-accent ml-1 flex size-[38px] items-center justify-center rounded-[10px] border transition-colors"
+          class="hover:bg-surface flex size-10 items-center justify-center rounded-full transition-colors hover:text-black dark:hover:text-white"
         >
           <svg
             id="theme-toggle-light-icon"
             xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
+            width="20"
+            height="20"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.5"
+            stroke-width="1.75"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="hidden transition-colors duration-300 ease-in-out group-hover:stroke-black group-focus-visible:stroke-black dark:block dark:group-hover:stroke-white dark:group-focus-visible:stroke-white"
+            class="hidden dark:block"
           >
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -79,15 +81,15 @@ const isActive = (href: string) =>
           <svg
             id="theme-toggle-dark-icon"
             xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
+            width="20"
+            height="20"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.5"
+            stroke-width="1.75"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="block transition-colors duration-300 ease-in-out group-hover:stroke-black group-focus-visible:stroke-black dark:hidden dark:group-hover:stroke-white dark:group-focus-visible:stroke-white"
+            class="block dark:hidden"
           >
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>

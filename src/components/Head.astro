@@ -1,4 +1,5 @@
 ---
+import Theme from "./Theme.astro";
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
 import { SITE } from "@consts";
@@ -42,21 +43,9 @@ if (SITE.EMAIL) {
 }
 ---
 
-<script is:inline>
-  (function() {
-    const theme = localStorage.getItem('theme');
-    const isDark = theme !== 'light';
-    
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  })();
-</script>
-
-<!-- Global Metadata -->
 <meta charset="utf-8" />
+<Theme />
+
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 
 <!-- Favicons -->
@@ -65,8 +54,7 @@ if (SITE.EMAIL) {
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
 <link rel="manifest" href="/favicon/site.webmanifest" />
 <link rel="shortcut icon" href="/favicon/favicon.ico" />
-<meta name="msapplication-TileColor" content="#25231d" />
-<meta name="theme-color" content="#151515" />
+<meta name="msapplication-TileColor" content="#171717" />
 
 <meta name="generator" content={Astro.generator} />
 
@@ -125,52 +113,18 @@ if (SITE.EMAIL) {
 
 <ClientRouter />
 
-
-
 <script is:inline>
 
 function init() {
-  preloadTheme();
-  updateThemeToggle();
-
   const backToTop = document.getElementById("back-to-top");
   backToTop?.addEventListener("click", (event) => scrollToTop(event));
 
   const backToPrev = document.getElementById("back-to-prev");
   backToPrev?.addEventListener("click", () => window.history.back());
 
-  // Single theme toggle button
-  const themeToggle = document.getElementById("theme-toggle");
-  themeToggle?.addEventListener("click", () => {
-    const isDark = document.documentElement.classList.contains("dark");
-    toggleTheme(!isDark);
-    localStorage.setItem("theme", isDark ? "light" : "dark");
-    updateThemeToggle();
-  });
-
   document.addEventListener("scroll", onScroll);
   addCopyCodeButtons();
   onScroll();
-}
-
-function updateThemeToggle() {
-  const isDark = document.documentElement.classList.contains("dark");
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#151515" : "#f7f7f5");
-  document.getElementById("theme-toggle")?.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
-  const lightIcon = document.getElementById("theme-toggle-light-icon");
-  const darkIcon = document.getElementById("theme-toggle-dark-icon");
-  
-  if (isDark) {
-    lightIcon?.classList.remove("hidden");
-    lightIcon?.classList.add("block");
-    darkIcon?.classList.remove("block");
-    darkIcon?.classList.add("hidden");
-  } else {
-    lightIcon?.classList.remove("block");
-    lightIcon?.classList.add("hidden");
-    darkIcon?.classList.remove("hidden");
-    darkIcon?.classList.add("block");
-  }
 }
 
 function onScroll() {
@@ -187,51 +141,6 @@ function scrollToTop(event) {
     top: 0,
     behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
   });
-}
-
-function toggleTheme(dark) {
-  const css = document.createElement("style");
-  css.appendChild(
-    document.createTextNode(
-      `* {
-         -webkit-transition: none !important;
-         -moz-transition: none !important;
-         -o-transition: none !important;
-         -ms-transition: none !important;
-         transition: none !important;
-      }`
-    )
-  );
-
-  document.head.appendChild(css);
-
-  if (dark) {
-    document.documentElement.classList.add("dark");
-  } else {
-    document.documentElement.classList.remove("dark");
-  }
-
-  window.getComputedStyle(css).opacity;
-  document.head.removeChild(css);
-  setGiscusTheme();
-}
-
-function preloadTheme() {
-  const userTheme = localStorage.theme;
-  
-  if (userTheme === "light" || userTheme === "dark") {
-    toggleTheme(userTheme === "dark");
-  } else {
-    // Default to dark until the visitor explicitly chooses a theme.
-    toggleTheme(true);
-  }
-  
-  // Force Safari to recognize the theme immediately
-  if (typeof document !== 'undefined') {
-    requestAnimationFrame(() => {
-      updateThemeToggle();
-    });
-  }
 }
 
 function addCopyCodeButtons() {
@@ -256,7 +165,7 @@ function addCopyCodeButtons() {
   }
 
   for (let codeBlock of codeBlocks) {
-    if (codeBlock.querySelector(".copy-code")) continue;
+    if (codeBlock.parentElement?.querySelector(":scope > .copy-code")) continue;
     const wrapper = document.createElement("div");
     wrapper.style.position = "relative";
 
@@ -268,7 +177,7 @@ function addCopyCodeButtons() {
     copyButton.setAttribute("aria-live", "polite");
 
     codeBlock.setAttribute("tabindex", "0");
-    codeBlock.appendChild(copyButton);
+    wrapper.appendChild(copyButton);
 
     codeBlock.parentNode.insertBefore(wrapper, codeBlock);
     wrapper.appendChild(codeBlock);
@@ -279,17 +188,5 @@ function addCopyCodeButtons() {
   }
 }
 
-const setGiscusTheme = () => {
-  const giscus = document.querySelector(".giscus-frame");
-  const isDark = document.documentElement.classList.contains("dark");
-
-  if (giscus) {
-    const url = new URL(giscus.src);
-    url.searchParams.set("theme", isDark ? "dark" : "light");
-    giscus.src = url.toString();
-  }
-};
-
-document.addEventListener("astro:page-load", () => init());
-preloadTheme();
+document.addEventListener("astro:page-load", init);
 </script>

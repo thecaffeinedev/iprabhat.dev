@@ -26,8 +26,7 @@ for (const heading of headings.filter((heading) => heading.depth >= 2)) {
     <details
       data-pagefind-ignore
       data-toc
-      open
-      class="not-prose border-border bg-surface2 my-6 rounded-lg border px-5 py-4"
+      class="not-prose border-border my-6 border-l-2 pl-4"
     >
       <summary class="text-body cursor-pointer text-sm font-semibold">
         On this page
@@ -42,12 +41,3 @@ for (const heading of headings.filter((heading) => heading.depth >= 2)) {
     </details>
   )
 }
-<script>
-  document.addEventListener("astro:page-load", () => {
-    document
-      .querySelectorAll<HTMLDetailsElement>("[data-toc]")
-      .forEach((toc) => {
-        toc.open = window.matchMedia("(min-width: 640px)").matches;
-      });
-  });
-</script>

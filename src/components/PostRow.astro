@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  showYear?: boolean;
+}
+const { post, showYear = true } = Astro.props;
+const { date, title } = post.data;
+---
+
+<a
+  href={`/blog/${post.id}`}
+  class="group hover:bg-surface -mx-3 grid grid-cols-[1fr_auto] items-baseline gap-4 rounded-md px-3 py-3.5 transition-colors sm:gap-8"
+>
+  <span class="text-ink text-base leading-snug font-medium sm:text-[17px]"
+    >{title}</span
+  >
+  <time
+    datetime={date.toISOString()}
+    class="text-muted font-mono text-[13px] whitespace-nowrap"
+  >
+    {
+      date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "2-digit",
+        year: showYear ? "numeric" : undefined,
+        timeZone: "UTC",
+      })
+    }
+  </time>
+</a>

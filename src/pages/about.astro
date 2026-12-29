@@ -14,22 +14,20 @@ const { Content } = await render(entry);
 
 <Layout title={entry.data.title} description={entry.data.description}>
   <Container>
-    <div class="about-page">
-      <div class="about-heading">
-        <p class="section-label mb-5">About</p>
-        <div class="about-portrait">
-          <img
-            src="/pks8.jpeg"
-            alt="Prabhat standing by the sea at sunset"
-            width="2162"
-            height="1452"
-          />
-        </div>
-        <h1 class="page-title about-name">Prabhat Kumar Sahu</h1>
+    <div class="mb-6 flex items-center gap-5 sm:gap-7">
+      <img
+        src="/pks.jpeg"
+        alt="Prabhat Kumar Sahu"
+        width="144"
+        height="168"
+        class="portrait"
+      />
+      <div>
+        <p class="section-label mb-2">About</p><h1 class="page-title">
+          Prabhat Kumar Sahu
+        </h1>
       </div>
-      <article class="about-content prose dark:prose-invert">
-        <Content />
-      </article>
     </div>
+    <article class="reading-content about-content"><Content /></article>
   </Container>
 </Layout>
