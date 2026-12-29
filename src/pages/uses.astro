@@ -1,24 +1,338 @@
 ---
-import { getEntry, render } from "astro:content";
-import PageHeading from "@components/PageHeading.astro";
+import { getEntry } from "astro:content";
+import { execFileSync } from "node:child_process";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
+import { prepareUses } from "@lib/uses";
 
 const entry = await getEntry("uses", "index");
-
-if (!entry) {
-  return Astro.redirect("/404");
+if (!entry) return Astro.redirect("/404");
+if (!entry.rendered) throw new Error("Missing rendered Uses Markdown");
+const { sections, html } = prepareUses(entry.rendered.html);
+let updated = "";
+try {
+  updated = execFileSync(
+    "git",
+    ["log", "-1", "--format=%cs", "--", "src/content/uses/index.md"],
+    { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+  ).trim();
+} catch {
+  // Source archives may not include Git history.
 }
-
-const { Content } = await render(entry);
 ---
 
 <Layout title={entry.data.title} description={entry.data.description}>
   <Container>
-    <PageHeading title={entry.data.title} />
-
-    <article class="uses-content reading-content">
-      <Content />
-    </article>
+    <div class="uses-page">
+      <div class="uses-title">
+        <h1 class="page-title">{entry.data.title}</h1>
+        {
+          updated && (
+            <span>
+              Last updated{" "}
+              <time datetime={updated}>
+                {new Date(updated).toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                  timeZone: "UTC",
+                })}
+              </time>
+            </span>
+          )
+        }
+      </div>
+      <nav aria-label="Uses sections">
+        {sections.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
+      </nav>
+      <div class="gear" set:html={html} />
+      <dialog id="desk-preview" aria-label="My desk setup">
+        <form method="dialog">
+          <button aria-label="Close photo" autofocus>×</button>
+        </form>
+      </dialog>
+    </div>
   </Container>
 </Layout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const link = document.querySelector<HTMLAnchorElement>(".uses-hero a");
+    const preview = document.querySelector<HTMLDialogElement>("#desk-preview");
+    const image = link?.querySelector("img");
+    if (!preview || !link || !image) return;
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      event.preventDefault();
+      if (!preview.querySelector("img")) preview.append(image.cloneNode());
+      preview.showModal();
+    });
+    preview.addEventListener("click", (event) => {
+      if (event.target === preview) preview.close();
+    });
+  });
+</script>
+
+<style is:global>
+  .uses-page {
+    color: var(--body);
+    padding-bottom: 1rem;
+    & .uses-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+    }
+    & .uses-title span {
+      color: var(--muted);
+      font-size: 0.8125rem;
+    }
+    & time {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      margin-left: 0.25rem;
+    }
+    & nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.5rem;
+      margin-top: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.625rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+    & nav a {
+      padding: 0.4rem 0;
+    }
+    & a {
+      text-underline-offset: 4px;
+    }
+    & a:hover,
+    & .gear-detail a,
+    & p a {
+      text-decoration: underline;
+    }
+    & .gear > p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-top: 1rem;
+    }
+    & h2 {
+      color: var(--text);
+      margin: 3.5rem 0 1.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 1.625rem;
+      letter-spacing: -0.035em;
+    }
+    & h2:first-of-type {
+      margin-top: 2rem;
+      padding: 0;
+      border: 0;
+    }
+    & h3 {
+      color: var(--text);
+      margin: 2rem 0 0.75rem;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    & h2 + h3,
+    & .desk-layout h3 {
+      margin-top: 0;
+    }
+    & .desk-layout {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    & .uses-hero {
+      margin: 0;
+      & a {
+        display: block;
+        position: relative;
+        cursor: zoom-in;
+      }
+      & a::after {
+        content: "⤢";
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgb(0 0 0 / 0.65);
+        color: white;
+        font-size: 20px;
+      }
+      & img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+      }
+    }
+    & #desk-preview {
+      margin: auto;
+      max-width: 94vw;
+      max-height: 92dvh;
+      border-radius: 12px;
+      background: var(--surface);
+      &::backdrop {
+        background: rgb(0 0 0 / 0.8);
+      }
+      & img {
+        width: auto;
+        height: auto;
+        max-width: 94vw;
+        max-height: 92dvh;
+      }
+      & button {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        background: rgb(0 0 0 / 0.7);
+        color: white;
+        font: 24px/1 sans-serif;
+        border-radius: 50%;
+      }
+    }
+    & .gear-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem 1.75rem;
+      padding: 0;
+      list-style: none;
+    }
+    & .gear-list > li {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.875rem;
+      margin: 0 -0.625rem;
+      padding: 0.625rem;
+      border-radius: 9px;
+      transition: background-color 0.15s;
+    }
+    & .gear-list > li:has(a):hover {
+      background: var(--surface);
+    }
+    & .gear-list img,
+    & .shell {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      flex: none;
+    }
+    & .shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font:
+        500 0.875rem "IBM Plex Mono",
+        monospace;
+      border-radius: 7px;
+    }
+    & .gear-name {
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 550;
+      line-height: 1.4;
+      letter-spacing: -0.015em;
+      & strong {
+        font-weight: inherit;
+      }
+      & a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+    }
+    & .gear-detail {
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      margin-top: 0.2rem;
+      & a {
+        position: relative;
+      }
+    }
+    & .machine,
+    & .products .product {
+      align-items: center;
+    }
+    & .gear-list .machine img {
+      order: 1;
+      margin-left: auto;
+      width: 88px;
+      height: 66px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+    & .products .product {
+      order: -1;
+    }
+    & .products .product img {
+      background: #f5f5f5;
+      border-radius: 8px;
+      width: 84px;
+      height: 76px;
+      padding: 6px;
+    }
+    & .product img[src$="mic.webp"] {
+      background: white;
+    }
+    & .product img[src$="kick.webp"] {
+      padding: 0;
+      object-fit: cover;
+    }
+    & details {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+      & summary {
+        padding-block: 0.5rem;
+        width: fit-content;
+      }
+    }
+  }
+  .uses-page img[src$="/railway.svg"] {
+    filter: brightness(0);
+  }
+  .dark .uses-page .mono {
+    filter: brightness(0) invert(0.92);
+  }
+  @media (min-width: 700px) {
+    .uses-page {
+      & .desk-layout {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 2rem;
+      }
+      & .gear-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      & .desk-layout .gear-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.25rem;
+      }
+      & .products .product img {
+        width: 108px;
+        height: 96px;
+      }
+    }
+  }
+  @media (max-width: 420px) {
+    .uses-page nav {
+      gap: 0.25rem 1rem;
+      font-size: 0.875rem;
+    }
+  }
+</style>

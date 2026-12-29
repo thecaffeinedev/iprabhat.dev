@@ -39,7 +39,7 @@ This page is inspired by [Wes Bos](https://wesbos.com/uses).
 - **[Apple Airpods Pro 3](https://www.apple.com/in/airpods-pro/)** - Currently Using
 - [Apple EarPods](https://www.apple.com/in/shop/product/myqy3zm/a/earpods-usb-c) - Wired USB-C listening.
 - **[OnePlus Buds 3](https://www.oneplus.in/oneplus-buds-3)** - Previously used. 
-- **[HyperX QuadCast Microphone](https://hyperx.com/products/hyperx-quadcast-usb-microphone)** - My primary microphone for recording and stuff.
+- **[HyperX SoloCast Microphone](https://hyperx.com/products/hyperx-solocast-usb-microphone)** - My primary microphone for recording and stuff.
 - **[AirPods Pro](https://www.apple.com/airpods-pro/)** - Previously used
 
 ### Phone
@@ -63,6 +63,7 @@ This page is inspired by [Wes Bos](https://wesbos.com/uses).
 
 ### Terminal & Shell
 
+- **[Rex](https://www.superlogical.com/rex)** - My current terminal.
 - **[Ghostty](https://ghostty.org/)** - Terminal emulator
 - **[Starship](https://starship.rs/)** - A consistent prompt across shells.
 - **Zsh** - My default shell.
