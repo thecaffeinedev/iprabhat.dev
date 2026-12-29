@@ -6,7 +6,7 @@
 
 /*
   Design system: monochrome.
-  Hanken Grotesk for headings/UI/body, IBM Plex Mono for logo, eyebrows,
+  Geist Variable for headings/UI/body, IBM Plex Mono for logo, eyebrows,
   dates, and ToC numbers. Semantic colors live as runtime CSS variables
   (:root / .dark) so a single utility (e.g. `text-ink`, `bg-surface`) flips
   with dark mode. `@theme inline` exposes them as Tailwind utilities that
@@ -14,7 +14,7 @@
 */
 @theme inline {
   --font-sans:
-    "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Geist Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-mono:
     "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
@@ -289,6 +289,16 @@ article :where(h2, h3, h4) {
     font-size: 38px;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  html.switching-theme
+    :where(body, header, main *, footer, header *, footer *) {
+    transition:
+      color 250ms ease,
+      background-color 250ms ease,
+      border-color 250ms ease,
+      text-decoration-color 250ms ease;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -312,6 +322,37 @@ article :where(h2, h3, h4) {
 .reading-content {
   max-width: 68ch;
 }
+.blog-content {
+  max-width: 680px;
+  line-height: 1.7;
+  --astro-code-token-comment: #565b64;
+}
+.dark .blog-content {
+  --astro-code-token-comment: #a1a8b3;
+}
+.blog-heading .article-title,
+.blog-content :where(h2, h3, h4, h5, h6) {
+  font-weight: 600;
+}
+.blog-content > p {
+  margin-block: 24px;
+}
+.blog-content > p:last-child {
+  margin-bottom: 0;
+}
+.blog-content pre {
+  scrollbar-color: var(--muted) var(--code-bg);
+  scrollbar-width: thin;
+}
+.blog-content .code-overflow::before {
+  content: "↔";
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  line-height: 32px;
+  color: var(--muted);
+  pointer-events: none;
+}
 .reading-content > :first-child {
   margin-top: 0;
 }
@@ -327,9 +368,17 @@ summary {
   .article-title {
     font-size: 40px;
   }
+  .blog-heading .article-title {
+    font-size: 38px;
+  }
 }
-@media (min-width: 840px) {
-  .travel-content > p > img:only-child {
+@media (min-width: 760px) {
+  .blog-content > p > img:only-child:not([width]) {
+    max-width: min(784px, 100vw - 5rem);
+  }
+  .blog-content > pre,
+  .blog-content > div:has(> .copy-code),
+  .travel-content > p > img:only-child:not([width]) {
     width: min(784px, 100vw - 5rem);
     max-width: none;
   }

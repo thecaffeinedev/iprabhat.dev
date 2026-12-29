@@ -23,12 +23,17 @@ const tags = isPost ? entry.data.tags : undefined;
     <BackToPrevious href={isPost ? "/blog" : "/projects"}
       >{isPost ? "Blog" : "Work"}</BackToPrevious
     >
-    <div class="my-6 max-w-[68ch] space-y-3">
+    <div
+      class:list={["my-6 max-w-[68ch] space-y-3", { "blog-heading": isPost }]}
+    >
       <h1 data-pagefind-meta="title" class="page-title article-title">
         {entry.data.title}
       </h1>
       <div
-        class="text-muted flex flex-wrap items-baseline gap-x-3 gap-y-2 text-[13px]"
+        class:list={[
+          "text-muted flex flex-wrap items-baseline gap-x-3 gap-y-2",
+          isPost ? "text-sm" : "text-[13px]",
+        ]}
       >
         <div class="font-mono">
           <FormattedDate date={entry.data.date} />{
@@ -53,7 +58,7 @@ const tags = isPost ? entry.data.tags : undefined;
       data-pagefind-body
       class:list={[
         "reading-content",
-        { "travel-content": tags?.includes("travel") },
+        { "blog-content": isPost, "travel-content": tags?.includes("travel") },
       ]}
     >
       <slot />

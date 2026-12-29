@@ -7,10 +7,24 @@
       preference = localStorage.getItem("theme");
     } catch {}
 
+    let resetTransition;
     function applyTheme(doc = document) {
       const dark =
         preference === "dark" || (preference !== "light" && system.matches);
-      doc.documentElement.classList.toggle("dark", dark);
+      const root = doc.documentElement;
+      if (
+        doc === document &&
+        doc.body &&
+        root.classList.contains("dark") !== dark
+      ) {
+        root.classList.add("switching-theme");
+        clearTimeout(resetTransition);
+        resetTransition = setTimeout(
+          () => root.classList.remove("switching-theme"),
+          250,
+        );
+      }
+      root.classList.toggle("dark", dark);
       doc
         .querySelector('meta[name="theme-color"]')
         ?.setAttribute("content", dark ? "#111111" : "#ffffff");

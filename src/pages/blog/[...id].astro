@@ -65,6 +65,24 @@ const { Content, headings } = await render(post);
 </ArticleLayout>
 
 <script>
+  // Only show a horizontal scroll cue when a snippet exceeds its viewport.
+  const codeObserver = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      target.parentElement?.classList.toggle(
+        "code-overflow",
+        target.scrollWidth > target.clientWidth,
+      );
+    }
+  });
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll(".blog-content pre").forEach((block) => {
+      codeObserver.observe(block);
+    });
+  });
+  document.addEventListener("astro:before-swap", () =>
+    codeObserver.disconnect(),
+  );
+
   let cleanupProgress: (() => void) | undefined;
   function initProgressBar() {
     cleanupProgress?.();
