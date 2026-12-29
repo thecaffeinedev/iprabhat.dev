@@ -1,0 +1,63 @@
+<meta name="theme-color" content="#ffffff" />
+<script is:inline>
+  (() => {
+    const system = window.matchMedia("(prefers-color-scheme: dark)");
+    let preference;
+    try {
+      preference = localStorage.getItem("theme");
+    } catch {}
+
+    let resetTransition;
+    function applyTheme(doc = document) {
+      const dark =
+        preference === "dark" || (preference !== "light" && system.matches);
+      const root = doc.documentElement;
+      if (
+        doc === document &&
+        doc.body &&
+        root.classList.contains("dark") !== dark
+      ) {
+        root.classList.add("switching-theme");
+        clearTimeout(resetTransition);
+        resetTransition = setTimeout(
+          () => root.classList.remove("switching-theme"),
+          250,
+        );
+      }
+      root.classList.toggle("dark", dark);
+      doc
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", dark ? "#111111" : "#ffffff");
+      doc
+        .getElementById("theme-toggle")
+        ?.setAttribute(
+          "aria-label",
+          dark ? "Switch to light theme" : "Switch to dark theme",
+        );
+      if (doc === document) {
+        doc
+          .querySelector(".giscus-frame")
+          ?.contentWindow?.postMessage(
+            { giscus: { setConfig: { theme: dark ? "dark" : "light" } } },
+            "https://giscus.app",
+          );
+      }
+    }
+    applyTheme();
+    system.addEventListener("change", () => applyTheme());
+    document.addEventListener("astro:before-swap", (event) =>
+      applyTheme(event.newDocument),
+    );
+    document.addEventListener("astro:page-load", () => applyTheme());
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest("#theme-toggle")) return;
+      preference = document.documentElement.classList.contains("dark")
+        ? "light"
+        : "dark";
+      try {
+        localStorage.setItem("theme", preference);
+      } catch {}
+      applyTheme();
+    });
+  })();
+</script>

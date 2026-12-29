@@ -1,8 +1,9 @@
 ---
 import { getCollection } from "astro:content";
+import PageHeading from "@components/PageHeading.astro";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
-import ArrowCard from "@components/ArrowCard.astro";
+import PostRow from "@components/PostRow.astro";
 import BackToPrevious from "@components/BackToPrevious.astro";
 
 export async function getStaticPaths() {
@@ -31,19 +32,17 @@ const sortedPosts = posts.sort(
 
 <Layout title={`Tag: ${id}`} description={`Posts with the tag: ${id}`}>
   <Container>
-    <div class="space-y-10" data-pagefind-ignore>
+    <div class="space-y-6" data-pagefind-ignore>
       <div class="flex flex-wrap gap-3">
         <BackToPrevious href="/blog">Back to blog</BackToPrevious>
         <BackToPrevious href="/tags">All tags</BackToPrevious>
       </div>
-      <h1 class="page-title">
-        Posts tagged with "{id}"
-      </h1>
-      <ul class="flex flex-col gap-4">
+      <PageHeading title={`Posts tagged “${id}”`} />
+      <ul>
         {
           sortedPosts.map((post) => (
             <li>
-              <ArrowCard entry={post} />
+              <PostRow post={post} />
             </li>
           ))
         }

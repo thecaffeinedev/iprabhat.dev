@@ -1,12 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
-import Layout from "@layouts/Layout.astro";
-import Container from "@components/Container.astro";
-import FormattedDate from "@components/FormattedDate.astro";
-import { readingTime } from "@lib/utils";
-import BackToPrevious from "@components/BackToPrevious.astro";
+import ArticleLayout from "@layouts/ArticleLayout.astro";
 import Link from "@components/Link.astro";
-import TableOfContents from "@components/TableOfContents.astro";
 
 export async function getStaticPaths() {
   const projects = (await getCollection("projects"))
@@ -23,57 +18,35 @@ const project = Astro.props;
 const { Content, headings } = await render(project);
 ---
 
-<Layout title={project.data.title} description={project.data.description}>
-  <Container>
-    <div>
-      <BackToPrevious href="/projects">Back to work</BackToPrevious>
-    </div>
-    <div class="mt-5 mb-6 space-y-2.5">
-      <div class="flex items-center gap-1.5">
-        <div class="font-base text-sm">
-          <FormattedDate date={project.data.date} />
-        </div>
-        &bull;
-        {
-          project.body && (
-            <div class="font-base text-sm">{readingTime(project.body)}</div>
-          )
-        }
-      </div>
-      <h1 data-pagefind-meta="title" class="page-title">
-        {project.data.title}
-      </h1>
-      {
-        (project.data.demoURL || project.data.repoURL) && (
-          <nav class="flex gap-1">
-            {project.data.demoURL && (
-              <Link
-                href={project.data.demoURL}
-                external
-                data-umami-event="project-demo"
-                data-umami-event-project={project.id}
-              >
-                demo
-              </Link>
-            )}
-            {project.data.demoURL && project.data.repoURL && <span>/</span>}
-            {project.data.repoURL && (
-              <Link
-                href={project.data.repoURL}
-                external
-                data-umami-event="project-repo"
-                data-umami-event-project={project.id}
-              >
-                repo
-              </Link>
-            )}
-          </nav>
-        )
-      }
-    </div>
-    <TableOfContents headings={headings} />
-    <article data-pagefind-body>
-      <Content />
-    </article>
-  </Container>
-</Layout>
+<ArticleLayout entry={project} headings={headings}>
+  <Fragment slot="links">
+    {
+      (project.data.demoURL || project.data.repoURL) && (
+        <nav class="flex gap-1">
+          {project.data.demoURL && (
+            <Link
+              href={project.data.demoURL}
+              external
+              data-umami-event="project-demo"
+              data-umami-event-project={project.id}
+            >
+              demo
+            </Link>
+          )}
+          {project.data.demoURL && project.data.repoURL && <span>/</span>}
+          {project.data.repoURL && (
+            <Link
+              href={project.data.repoURL}
+              external
+              data-umami-event="project-repo"
+              data-umami-event-project={project.id}
+            >
+              repo
+            </Link>
+          )}
+        </nav>
+      )
+    }
+  </Fragment>
+  <Content />
+</ArticleLayout>

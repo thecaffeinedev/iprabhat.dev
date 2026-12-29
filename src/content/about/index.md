@@ -13,18 +13,18 @@ When I'm not hacking away on a project, I enjoy watching tv series, anime, writi
 
 ## Timeline
 
-- **Aug 2020 – Aug 2026** · DeepEdge, Hyderabad · MLEngineer → Lead ML Engineer
-- **Jun 2019 – Mar 2020** · Frolic, Hyderabad · _ML Intern_
-- **May 2018 – Jul 2018** · Central University Of Rajasthan · _Machine Learning Intern_
-- **2015 – 2019** · SUIIT, Burla, Odisha · _B.Tech in Computer Science Engineering_
+- **Aug 2020 – Aug 2026** **DeepEdge, Hyderabad** _ML Engineer → Lead ML Engineer_
+- **Jun 2019 – Mar 2020** **Frolic, Hyderabad** _ML Intern_
+- **May 2018 – Jul 2018** **Central University Of Rajasthan** _Machine Learning Intern_
+- **2015 – 2019** **SUIIT, Burla, Odisha** _B.Tech in Computer Science Engineering_
 
 ## Contact
 
 Feel free to get in touch if you want a chat. Pop me an [email](mailto:iprabhatdev@gmail.com) or come say hello on social media.
 
-- **X:** [@caffeinedev](https://x.com/thecaffeinedev)
-- **LinkedIn:** [@prabhat](https://www.linkedin.com/in/prabhat-kumar-sahu-b9a53674/)
-- **GitHub:** [@thecaffeinedev](https://github.com/thecaffeinedev)
+- [**Twitter** @thecaffeinedev](https://x.com/thecaffeinedev)
+- [**LinkedIn** @prabhat](https://www.linkedin.com/in/prabhat-kumar-sahu-b9a53674/)
+- [**GitHub** @thecaffeinedev](https://github.com/thecaffeinedev)
 
 ## In case you're wondering, this site
 

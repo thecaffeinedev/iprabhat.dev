@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Design system: warm editorial.
-  Hanken Grotesk for headings/UI/body, IBM Plex Mono for logo, eyebrows,
+  Design system: monochrome.
+  Geist Variable for headings/UI/body, IBM Plex Mono for logo, eyebrows,
   dates, and ToC numbers. Semantic colors live as runtime CSS variables
   (:root / .dark) so a single utility (e.g. `text-ink`, `bg-surface`) flips
   with dark mode. `@theme inline` exposes them as Tailwind utilities that
@@ -14,7 +14,7 @@
 */
 @theme inline {
   --font-sans:
-    "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Geist Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-mono:
     "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
@@ -24,40 +24,33 @@
   --color-ink: var(--text);
   --color-body: var(--body);
   --color-muted: var(--muted);
-  --color-faint: var(--faint);
+
   --color-accent: var(--accent);
   --color-surface: var(--surface);
-  --color-surface2: var(--surface2);
+
   --color-border: var(--border);
-  --color-control-border: var(--control-border);
 }
 
 :root {
-  --bg: #f7f7f5;
-  --text: #202020;
-  --body: #262626;
-  --muted: #555550;
-  --faint: #555550;
-  --accent: #303030;
-  --surface: #f3f4f6;
-  --surface2: #f8f9fa;
-  --border: #e5e7eb;
-  --control-border: #878782;
-}
+  --bg: #ffffff;
+  --text: #171717;
+  --body: #333333;
+  --muted: #666666;
+  --accent: var(--text);
+  --surface: #f7f7f7;
 
+  --border: #eaeaea;
+  --code-bg: #f6f6f6;
+}
 .dark {
-  --bg: #151515;
-  --text: #eeeeea;
-  --body: #deded8;
-  --muted: #a0a099;
-  --faint: #a0a099;
-  --accent: #e6e6e6;
-  --surface: #222220;
-  --surface2: #1c1c1b;
-  --border: #30302d;
-  --control-border: #686864;
+  --bg: #111111;
+  --text: #ededed;
+  --body: #d4d4d4;
+  --muted: #a3a3a3;
+  --surface: #191919;
+  --border: #292929;
+  --code-bg: #191919;
 }
-
 ::selection {
   background: color-mix(in srgb, var(--accent) 20%, transparent);
 }
@@ -91,9 +84,8 @@
     color-scheme: dark;
   }
 
-  html,
   body {
-    @apply size-full;
+    min-height: 100dvh;
   }
 
   body {
@@ -101,19 +93,16 @@
     @apply flex flex-col;
     background-color: var(--bg);
     color: var(--text);
-    transition:
-      background-color 0.3s ease,
-      color 0.3s ease;
   }
 
   header {
-    @apply sticky top-0 z-50 py-6;
+    @apply sticky top-0 z-50 py-3 sm:py-5;
     background-color: color-mix(in srgb, var(--bg) 90%, transparent);
     @apply backdrop-blur-sm;
   }
 
   main {
-    @apply flex-1 pt-8 pb-16;
+    @apply flex-1 pt-7 pb-12 sm:pt-12 sm:pb-16;
   }
 
   footer {
@@ -146,47 +135,26 @@
   }
 }
 
-/*
-  Accent-square bullet list pattern (Uses, About, colophon).
-  Applies to markdown lists rendered inside .uses-content / .about-content.
-*/
-@layer utilities {
-  .uses-content ul,
-  .about-content ul {
-    @apply list-none pl-0;
-  }
-
-  .uses-content ul > li,
-  .about-content ul > li {
-    @apply relative pl-6;
-  }
-
-  .uses-content ul > li::marker,
-  .about-content ul > li::marker {
-    content: "";
-  }
-
-  .uses-content ul > li::before,
-  .about-content ul > li::before {
-    content: "";
-    @apply absolute top-[0.62em] left-0 block size-[7px] rounded-[2px];
-    background-color: var(--muted);
-  }
+.uses-content ul,
+.about-content ul {
+  padding-left: 1.1em;
 }
-
+.uses-content li,
+.about-content li {
+  padding-left: 0.25em;
+  margin-block: 0.4em;
+}
 header nav a[aria-current="page"] {
   color: var(--accent);
-  @apply no-underline;
-  border-bottom: 2px solid var(--accent);
-  padding-bottom: 3px;
+  @apply underline underline-offset-[6px];
 }
 
 html #back-to-top {
-  @apply pointer-events-none opacity-0;
+  @apply pointer-events-none invisible opacity-0;
 }
 
 html.scrolled #back-to-top {
-  @apply pointer-events-auto opacity-100;
+  @apply pointer-events-auto visible opacity-100;
 }
 
 /* shiki config */
@@ -194,23 +162,19 @@ pre {
   @apply border py-5;
   border-color: var(--border);
   @apply rounded-lg;
-  background-color: var(--surface);
-}
-
-.dark pre {
-  background-color: #0f0f0f;
+  background-color: var(--code-bg);
 }
 
 /* Syntax highlighting (One Light / One Dark inspired — legible, restrained) */
 :root {
   --astro-code-foreground: #383a42;
-  --astro-code-background: transparent;
+  --astro-code-background: var(--code-bg);
   --astro-code-token-comment: #696b72;
   --astro-code-token-keyword: #a626a4;
   --astro-code-token-string: #367235;
   --astro-code-token-function: #315fc1;
-  --astro-code-token-constant: #986801;
-  --astro-code-token-parameter: #e45649;
+  --astro-code-token-constant: #865900;
+  --astro-code-token-parameter: #b33d32;
   --astro-code-token-string-expression: #367235;
   --astro-code-token-punctuation: #696c77;
   --astro-code-token-link: #315fc1;
@@ -218,7 +182,7 @@ pre {
 
 .dark {
   --astro-code-foreground: #abb2bf;
-  --astro-code-background: transparent;
+  --astro-code-background: var(--code-bg);
   --astro-code-token-comment: #7f848e;
   --astro-code-token-keyword: #c678dd;
   --astro-code-token-string: #98c379;
@@ -232,13 +196,12 @@ pre {
 
 /* copy code button on codeblocks */
 .copy-code {
-  @apply absolute top-3 right-3 grid h-9 min-w-12 place-content-center rounded-sm border px-2 text-center text-xs duration-300 ease-in-out;
-  border-color: var(--border);
-  background-color: var(--surface);
+  @apply text-muted hover:text-ink absolute top-2 right-2 z-10 grid h-8 min-w-12 place-content-center rounded-md px-2 font-sans text-xs;
+  background-color: var(--code-bg);
 }
 
 .copy-code:hover {
-  background-color: var(--surface2);
+  background-color: var(--border);
   @apply transition-colors;
 }
 
@@ -264,7 +227,7 @@ article pre {
   font-size: 14px;
   line-height: 1.7;
   overflow-wrap: normal;
-  padding-right: 4.5rem;
+  padding-top: 2.75rem;
 }
 article img {
   border-radius: 8px;
@@ -310,7 +273,7 @@ article :where(h2, h3, h4) {
   transform: translateY(0);
 }
 .page-title {
-  font-size: 34px;
+  font-size: 30px;
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.15;
@@ -323,7 +286,17 @@ article :where(h2, h3, h4) {
 }
 @media (min-width: 640px) {
   .page-title {
-    font-size: 44px;
+    font-size: 38px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.switching-theme
+    :where(body, header, main *, footer, header *, footer *) {
+    transition:
+      color 250ms ease,
+      background-color 250ms ease,
+      border-color 250ms ease,
+      text-decoration-color 250ms ease;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -336,34 +309,77 @@ article :where(h2, h3, h4) {
   }
 }
 
-/* A compact portrait above the About introduction. */
-.about-portrait {
-  width: 112px;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 50%;
-  background: var(--surface);
-}
-.about-portrait img {
-  display: block;
-  width: 100%;
-  height: 100%;
+.portrait {
+  width: 76px;
+  height: 84px;
   object-fit: cover;
-  object-position: 48% 65%;
-  transform: scale(2.6);
-  transform-origin: 50% 65%;
+  object-position: top;
+  border-radius: 10px;
 }
-/* About introduction spacing within the shared page grid. */
-.about-page { padding-top: 16px; }
-.about-name { margin-top: 24px; }
-.about-heading { margin-bottom: 32px; }
-.about-content { max-width: none; }
-.about-content > p:first-child { margin-top: 0; }
-.about-content > p { margin-block: 0 24px; }
+.article-title {
+  font-size: 32px;
+}
+.reading-content {
+  max-width: 68ch;
+}
+.blog-content {
+  max-width: 680px;
+  line-height: 1.7;
+  --astro-code-token-comment: #565b64;
+}
+.dark .blog-content {
+  --astro-code-token-comment: #a1a8b3;
+}
+.blog-heading .article-title,
+.blog-content :where(h2, h3, h4, h5, h6) {
+  font-weight: 600;
+}
+.blog-content > p {
+  margin-block: 24px;
+}
+.blog-content > p:last-child {
+  margin-bottom: 0;
+}
+.blog-content pre {
+  scrollbar-color: var(--muted) var(--code-bg);
+  scrollbar-width: thin;
+}
+.blog-content .code-overflow::before {
+  content: "↔";
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  line-height: 32px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.reading-content > :first-child {
+  margin-top: 0;
+}
+button,
+summary {
+  cursor: pointer;
+}
 @media (min-width: 640px) {
-  .about-name { font-size: 48px; }
-  .about-heading { margin-bottom: 32px; }
+  .portrait {
+    width: 144px;
+    height: 168px;
+  }
+  .article-title {
+    font-size: 40px;
+  }
+  .blog-heading .article-title {
+    font-size: 38px;
+  }
 }
-
-/* Limit long-form line length while preserving the shared left alignment. */
-article.reading-content { max-width: 72ch; }
+@media (min-width: 760px) {
+  .blog-content > p > img:only-child:not([width]) {
+    max-width: min(784px, 100vw - 5rem);
+  }
+  .blog-content > pre,
+  .blog-content > div:has(> .copy-code),
+  .travel-content > p > img:only-child:not([width]) {
+    width: min(784px, 100vw - 5rem);
+    max-width: none;
+  }
+}

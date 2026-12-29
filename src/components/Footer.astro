@@ -9,9 +9,14 @@ import { SITE } from "@consts";
       class="border-border text-muted flex flex-wrap items-center justify-between gap-5 border-t pt-6 text-sm"
     >
       <span>© {new Date().getFullYear()} {SITE.TITLE}</span>
-      <button id="back-to-top" class="hover:text-accent py-2 text-sm"
-        >Back to top <span aria-hidden="true">↑</span></button
-      >
+      <div class="flex items-center gap-5">
+        <button id="back-to-top" class="hover:text-accent py-2 text-sm"
+          >Back to top <span aria-hidden="true">↑</span></button
+        ><a
+          href="/rss.xml"
+          class="hover:text-ink underline-offset-4 hover:underline"
+          >RSS <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </Container>
 </footer>

@@ -12,7 +12,8 @@ import Search from "astro-pagefind/components/Search";
     <h2 id="search-title" class="text-lg font-semibold">Search the site</h2>
     <form method="dialog">
       <button class="text-muted hover:bg-surface rounded-md px-3 py-2 text-sm"
-        >Close <span aria-hidden="true">×</span></button>
+        >Close <span aria-hidden="true">×</span></button
+      >
     </form>
   </div>
   <Search
@@ -105,7 +106,7 @@ import Search from "astro-pagefind/components/Search";
     --pagefind-ui-scale: 0.85;
     --pagefind-ui-border-width: 1px;
     --pagefind-ui-border-radius: 6px;
-    --pagefind-ui-font: "Hanken Grotesk", sans-serif;
+    --pagefind-ui-font: "Geist Variable", sans-serif;
   }
   #search-dialog {
     max-height: 85dvh;
@@ -114,6 +115,15 @@ import Search from "astro-pagefind/components/Search";
     --pagefind-ui-background: var(--bg);
     --pagefind-ui-border: var(--border);
     --pagefind-ui-tag: var(--surface);
+  }
+  #search mark {
+    background: color-mix(in srgb, var(--text) 18%, transparent);
+    color: var(--text);
+    font-weight: 600;
+  }
+  #search input::placeholder {
+    color: var(--muted);
+    opacity: 1;
   }
   #search input,
   #search p {

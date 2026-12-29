@@ -1,11 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
-import Layout from "@layouts/Layout.astro";
-import Container from "@components/Container.astro";
-import FormattedDate from "@components/FormattedDate.astro";
-import { readingTime } from "@lib/utils";
+import ArticleLayout from "@layouts/ArticleLayout.astro";
 import PostNavigation from "@components/PostNavigation.astro";
-import TableOfContents from "@components/TableOfContents.astro";
 import Giscus from "@components/Giscus.astro";
 
 export async function getStaticPaths() {
@@ -50,65 +46,43 @@ const post = Astro.props;
 const { Content, headings } = await render(post);
 ---
 
-<Layout title={post.data.title} description={post.data.description}>
-  <div
-    id="reading-progress"
-    class="bg-accent fixed top-0 left-0 z-[60] h-[2px] transition-[width] duration-100 ease-out"
-    style="width: 0%"
-  >
-  </div>
-  <Container>
-    <div>
-      <a
-        href="/blog"
-        class="text-muted hover:text-ink inline-flex items-center gap-2 py-1 text-sm underline-offset-4 hover:underline"
-        ><span aria-hidden="true">←</span> Blog</a
-      >
+<ArticleLayout entry={post} headings={headings}>
+  <Content />
+  <Fragment slot="after">
+    <div
+      id="reading-progress"
+      class="bg-accent fixed top-0 left-0 z-[60] h-[2px] transition-[width] duration-100 ease-out"
+      style="width: 0%"
+    >
     </div>
-    <div class="mt-5 mb-6 space-y-2.5">
-      <div class="text-muted flex items-center gap-2 font-mono text-[13px]">
-        <FormattedDate date={post.data.date} />
-        {
-          post.body && (
-            <>
-              <span>&middot;</span>
-              <span>{readingTime(post.body)}</span>
-            </>
-          )
-        }
-      </div>
-      <h1 data-pagefind-meta="title" class="page-title">
-        {post.data.title}
-      </h1>
-      {
-        post.data.tags && post.data.tags?.length > 0 ? (
-          <div class="flex flex-wrap gap-x-4 gap-y-2">
-            {post.data.tags.map((tag) => (
-              <a
-                href={`/tags/${tag}`}
-                class="text-muted decoration-muted hover:text-ink hover:decoration-ink py-1 text-[13px] underline underline-offset-4 transition-colors"
-              >
-                {tag}
-              </a>
-            ))}
-          </div>
-        ) : null
-      }
-    </div>
-    {headings.length > 0 && <TableOfContents headings={headings} />}
-    <article data-pagefind-body class="reading-content">
-      <Content />
-    </article>
     <div class="mt-12">
       <PostNavigation prevPost={prevPost} nextPost={nextPost} />
     </div>
     <div class="mt-12">
       <Giscus />
     </div>
-  </Container>
-</Layout>
+  </Fragment>
+</ArticleLayout>
 
 <script>
+  // Only show a horizontal scroll cue when a snippet exceeds its viewport.
+  const codeObserver = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      target.parentElement?.classList.toggle(
+        "code-overflow",
+        target.scrollWidth > target.clientWidth,
+      );
+    }
+  });
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll(".blog-content pre").forEach((block) => {
+      codeObserver.observe(block);
+    });
+  });
+  document.addEventListener("astro:before-swap", () =>
+    codeObserver.disconnect(),
+  );
+
   let cleanupProgress: (() => void) | undefined;
   function initProgressBar() {
     cleanupProgress?.();

@@ -1,0 +1,12 @@
+Desk photograph by Prabhat Kumar Sahu.
+
+Product images
+Apple – MacBook Pro and AirPods Pro 3 (apple.com)
+NuPhy – Kick75 (nuphy.com.au)
+Logitech – MX Master 3S (logitech.com)
+HyperX – SoloCast (hyperx.com)
+
+Neovim, Git, Redis, GitHub, AWS, Railway and Vercel logos from Devicon
+https://github.com/devicons/devicon (see devicon-license.txt).
+Namecheap logo from Simple Icons (https://simpleicons.org).
+Remaining icons from the respective applications or their websites.
