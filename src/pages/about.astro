@@ -14,20 +14,157 @@ const { Content } = await render(entry);
 
 <Layout title={entry.data.title} description={entry.data.description}>
   <Container>
-    <div class="mb-6 flex items-center gap-5 sm:gap-7">
-      <img
-        src="/pks.jpeg"
-        alt="Prabhat Kumar Sahu"
-        width="144"
-        height="168"
-        class="portrait"
-      />
-      <div>
-        <p class="section-label mb-2">About</p><h1 class="page-title">
+    <div class="profile">
+      <div class="mb-6 flex items-center gap-4 sm:gap-6">
+        <img
+          src="/pks.jpeg"
+          alt="Prabhat Kumar Sahu"
+          width="100"
+          height="116"
+          class="portrait"
+        />
+        <h1
+          class="text-ink text-[22px] leading-tight font-semibold tracking-tight sm:text-[24px]"
+        >
           Prabhat Kumar Sahu
         </h1>
       </div>
+      <article class="reading-content"><Content /></article>
     </div>
-    <article class="reading-content about-content"><Content /></article>
   </Container>
 </Layout>
+
+<style>
+  .profile {
+    max-width: 680px;
+  }
+  .profile .portrait {
+    width: 64px;
+    height: 74px;
+    flex: none;
+  }
+  @media (min-width: 640px) {
+    .profile .portrait {
+      width: 100px;
+      height: 116px;
+    }
+  }
+  article {
+    font-size: 17px;
+    line-height: 1.625;
+  }
+  article > :global(p) {
+    margin-block: 0 0.75rem;
+  }
+  article :global(h2) {
+    margin: 2.5rem 0 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 600;
+  }
+  article :global(ul) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  article :global(li) {
+    padding: 0;
+    margin: 0;
+  }
+  article :global(#timeline + ul) {
+    display: grid;
+    gap: 1.25rem;
+  }
+  article :global(#timeline + ul li) {
+    display: grid;
+  }
+  article :global(#timeline + ul strong:first-child) {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.1rem;
+  }
+  article :global(#timeline + ul em) {
+    font-style: normal;
+  }
+  @media (min-width: 640px) {
+    article :global(#timeline + ul li) {
+      grid-template-columns: 12rem 1fr;
+    }
+    article :global(#timeline + ul strong:first-child) {
+      grid-row: span 2;
+    }
+  }
+  article :global(ul a) {
+    text-decoration: none;
+  }
+  article :global(ul a:hover) {
+    text-decoration: underline;
+  }
+  article :global(#contact + p + ul a) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2rem;
+  }
+  article :global(#contact + p + ul a::after) {
+    content: "↗";
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  article :global(ul a::before) {
+    content: "";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.15em;
+    background: currentColor;
+    mask: var(--icon) center/contain no-repeat;
+  }
+  article :global(a[href*="x.com/"]) {
+    --icon: url("/about/x.svg");
+  }
+  article :global(a[href*="linkedin.com/"]) {
+    --icon: url("/about/linkedin.svg");
+  }
+  article :global(a[href*="github.com/"]) {
+    --icon: url("/uses/github.svg");
+  }
+  article :global(a[href*="vercel.com/"]) {
+    --icon: url("/uses/vercel.svg");
+  }
+  article :global(a[href*="astro.build/"]) {
+    --icon: url("/about/astro.svg");
+  }
+  article :global(a[href*="code.visualstudio.com/"]) {
+    --icon: url("/about/vscode.svg");
+  }
+  article :global(ul:last-child li) {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  article :global(ul:last-child a::before) {
+    margin-right: 0.3rem;
+  }
+  @media (max-width: 420px) {
+    article :global(#contact + p + ul) {
+      column-gap: 0.85rem;
+      font-size: 0.9rem;
+    }
+    article :global(#contact + p + ul a) {
+      gap: 0.25rem;
+    }
+    article :global(ul:last-child) {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  }
+</style>
