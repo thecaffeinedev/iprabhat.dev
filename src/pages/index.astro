@@ -16,61 +16,77 @@ const contacts = [
 
 <Layout title={HOME.TITLE} description={HOME.DESCRIPTION}>
   <Container>
-    <section
-      aria-labelledby="intro-title"
-      class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-4 sm:items-start sm:gap-x-10"
-    >
-      <h1
-        id="intro-title"
-        class="text-[34px] leading-[1.12] font-bold tracking-[-0.04em] sm:text-[44px]"
-      >
-        Hello, I'm Prabhat.
-      </h1>
-      <img
-        src="/pks.jpeg"
-        alt="Prabhat Kumar Sahu"
-        width="144"
-        height="168"
-        class="portrait sm:row-span-2"
-      />
-      <div class="col-span-full max-w-[500px] sm:col-span-1">
-        <div
-          class="text-body space-y-3 text-[17px] leading-relaxed text-pretty"
-        >
-          <p>
-            I'm a software engineer working on backend systems and ML
-            infrastructure.
-          </p>
-          <p>
-            Here I share engineering notes, things I'm building, and stories
-            from everyday life.
-          </p>
-          <p>
-            Outside work, I'm usually café-hopping for good coffee, exploring
-            somewhere new, or keeping life simple enough to pay attention.
-          </p>
-        </div>
-        <ul class="mt-4 flex flex-wrap gap-x-6 text-sm">
-          {
-            contacts.map((social) => (
-              <li>
-                <a
-                  href={social.HREF}
-                  class="text-body hover:text-ink inline-block py-2 underline-offset-4 hover:underline"
-                >
-                  {social.NAME}{" "}
-                  <span class="text-muted" aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+    <section aria-labelledby="intro-title">
+      <div class="flex items-center gap-4">
+        <img
+          src="/pks.jpeg"
+          alt="Prabhat Kumar Sahu"
+          width="64"
+          height="64"
+          class="size-16 shrink-0 rounded-full object-cover"
+        />
+        <h1 id="intro-title" class="text-2xl font-semibold tracking-tight">
+          Hello, I'm Prabhat.
+        </h1>
       </div>
+      <div
+        class="text-body mt-5 space-y-3 text-[17px] leading-relaxed text-pretty"
+      >
+        <p>
+          I'm a software engineer working on backend systems and ML
+          infrastructure.
+        </p>
+        <p>
+          Here I share engineering notes, things I'm building, and stories
+          from everyday life.
+        </p>
+        <p>
+          Outside work, I'm usually café-hopping for good coffee, exploring
+          somewhere new, or keeping life simple enough to pay attention.
+        </p>
+      </div>
+      <ul class="mt-4 -ml-2 flex gap-1">
+        {
+          contacts.map((social) => (
+            <li>
+              <a
+                href={social.HREF}
+                aria-label={social.NAME}
+                title={social.NAME}
+                class="text-muted hover:text-ink grid size-10 place-items-center rounded-md"
+              >
+                {social.NAME === "Email" ? (
+                  <svg
+                    aria-hidden="true"
+                    class="size-[22px]"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2" y="4" width="20" height="16" rx="3" />
+                    <path d="m3 6 9 7 9-7" />
+                  </svg>
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    class:list={[
+                      "size-[22px] bg-current mask-contain mask-center mask-no-repeat",
+                      social.NAME === "GitHub"
+                        ? "mask-[url(/uses/github.svg)]"
+                        : "mask-[url(/about/linkedin.svg)]",
+                    ]}
+                  />
+                )}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </section>
     <section aria-labelledby="writing-title" class="mt-10 sm:mt-14">
-      <div class="mb-2 flex items-baseline justify-between border-b pb-3">
+      <div class="mb-2 flex items-baseline justify-between border-b pb-2">
         <h2 id="writing-title" class="text-lg font-semibold tracking-tight">
           Latest writing
         </h2>
@@ -80,7 +96,7 @@ const contacts = [
           >All posts <span aria-hidden="true">→</span></a
         >
       </div>
-      <ul>
+      <ul class="[&>li>a]:py-2.5">
         {
           blog.map((post) => (
             <li>

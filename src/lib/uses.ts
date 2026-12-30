@@ -94,11 +94,10 @@ export function prepareUses(html: string) {
   const machines = computers?.nextElementSibling;
   if (figure && computers && machines?.tagName === "UL") {
     figure.remove();
-    computers.insertAdjacentHTML(
+    machines.insertAdjacentHTML(
       "beforebegin",
-      `<div class="desk-layout">${figure.outerHTML}<div>${computers.outerHTML}${machines.outerHTML}</div></div>`,
+      `<div class="desk-layout">${figure.outerHTML}${machines.outerHTML}</div>`,
     );
-    computers.remove();
     machines.remove();
   }
 

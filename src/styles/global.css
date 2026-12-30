@@ -33,11 +33,11 @@
 
 :root {
   --bg: #ffffff;
-  --text: #171717;
+  --text: #0e172a;
   --body: #333333;
-  --muted: #666666;
+  --muted: #69727d;
   --accent: var(--text);
-  --surface: #f7f7f7;
+  --surface: #f8fafc;
 
   --border: #eaeaea;
   --code-bg: #f6f6f6;
@@ -76,6 +76,7 @@
 @layer utilities {
   html {
     overflow-y: auto;
+    scrollbar-gutter: stable;
     color-scheme: light;
     scroll-padding-top: 100px;
   }
@@ -373,13 +374,9 @@ summary {
   }
 }
 @media (min-width: 760px) {
-  .blog-content > p > img:only-child:not([width]) {
-    max-width: min(784px, 100vw - 5rem);
-  }
   .blog-content > pre,
   .blog-content > div:has(> .copy-code),
   .travel-content > p > img:only-child:not([width]) {
-    width: min(784px, 100vw - 5rem);
-    max-width: none;
+    width: 100%;
   }
 }
