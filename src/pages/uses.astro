@@ -135,14 +135,21 @@ try {
       border: 0;
     }
     & h3 {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
       color: var(--text);
       margin: 2rem 0 0.75rem;
       font-size: 1.0625rem;
       font-weight: 600;
       letter-spacing: -0.02em;
     }
-    & h2 + h3,
-    & .desk-layout h3 {
+    & h3::after {
+      content: "";
+      flex: 1;
+      border-top: 1px solid var(--border);
+    }
+    & h2 + h3 {
       margin-top: 0;
     }
     & .desk-layout {
@@ -265,13 +272,12 @@ try {
         position: relative;
       }
     }
-    & .machine,
-    & .products .product {
-      align-items: center;
-    }
-    & .gear-list .machine img {
+    & .gear-list .machine img,
+    & .products .product img {
       order: 1;
       margin-left: auto;
+    }
+    & .gear-list .machine img {
       width: 88px;
       height: 66px;
       border-radius: 6px;
@@ -323,9 +329,8 @@ try {
         grid-template-columns: minmax(0, 1fr);
         gap: 0.25rem;
       }
-      & .products .product img {
-        width: 108px;
-        height: 96px;
+      & .gear-list > li:only-child {
+        grid-column: 1 / -1;
       }
     }
   }
