@@ -32,15 +32,15 @@
 }
 
 :root {
-  --bg: #ffffff;
+  --bg: #faf9f6;
   --text: #0e172a;
   --body: #333333;
-  --muted: #69727d;
+  --muted: #626a74;
   --accent: var(--text);
-  --surface: #f8fafc;
+  --surface: #f2f0eb;
 
-  --border: #eaeaea;
-  --code-bg: #f6f6f6;
+  --border: #e5e2db;
+  --code-bg: #f1efea;
 }
 .dark {
   --bg: #111111;
